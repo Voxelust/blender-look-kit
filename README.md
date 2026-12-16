@@ -1,59 +1,334 @@
-# Look Kit
+Look Kit
 
-A small Blender add-on that speeds up the repetitive parts of getting a character render to look finished: ink outlines, a lighting rig, a render preset and a simple color grade. It works for single images and for animations.
+A Blender add-on that speeds up the slow part of a render: making it look finished. It handles the lens and film finish, skin and eyes, lighting, ink outlines, the camera, the background and the final render, all driven by Looks you can tweak and save.
 
-> Add a screenshot or a before/after image here (use work you made yourself).
+It works on characters and on objects (a logo, a product, a prop), for single images and for animations.
 
-## Features
+Add a screenshot or a before/after image here (use work you made yourself).
 
-- **Ink outlines** on selected meshes. Works in EEVEE and Cycles, stays stable in animation, and keeps lights and shadows working on the character. Line thickness and color are adjustable, and you can paint a vertex group named `LK_Line` to make lines thinner in chosen areas (weight 1 = full thickness, 0 = thin).
-- **Freestyle outline option** as an alternative that never touches meshes or materials (render-time only).
-- **Light rig:** warm key, cool fill, teal rim and warm kicker lights placed around the selected characters relative to the active camera, plus a button to dim the environment lighting.
-- **Render preset** for Cycles or EEVEE: sampling, denoising, color management and 16-bit PNG output.
-- **Compositor grade:** soft glow, edge color fringe and a teal-shadow / warm-highlight color balance.
+Latest version: 2.6.0 · Blender 5.2 LTS and newer · Download · What's new
 
-## Requirements
+Testers wanted
 
-- Blender 4.2 or newer. Developed and tested on Blender 5.2 (Windows). Other versions may need small fixes, so please report problems.
+Look Kit is made by one artist and is still young. I want to hear from everyone: beginners and pros, stylized and realistic, SFW and NSFW artists.
 
-## Install
+Please try to break it. Use it on your own characters and scenes, try strange setups, and tell me:
 
-1. Download `look_kit.py`. The file must be named exactly `look_kit.py` (no extra numbers or dots in the name).
-2. In Blender: **Edit > Preferences > Add-ons > Install from Disk**, choose the file, and enable **Look Kit**.
+what broke, or gave an ugly result
+what confused you, or what you expected a button to do
+what took too long
+what you wanted that isn't there
 
-No install option: open the **Scripting** workspace, click **Open**, choose `look_kit.py`, and click **Run Script**. You will need to do this again each time you restart Blender.
+Open an issue with your Blender version, your render engine (EEVEE or Cycles), what you clicked, and the message at the bottom of Blender or in the system console (Window > Toggle System Console). A screenshot helps a lot.
 
-## Use
+Features
+Subjects
+Mark each Character or Object once. Each gets its own skin, eyes, outline and lighting, and every tool works on the subject picked in the list. No selecting needed.
+Works with one character, several, or characters inside a full environment.
+Objects can be meshes, text and curves in separate pieces, even a logo a few centimetres across.
+With no subjects added, the tools use the selection.
+Looks
+Built-in looks: Neutral, Glossy Cinematic, Phone Snapshot, Low-Key Studio, Sunlit Haze, Gritty Detail, Inked 3D.
+Tweak any look and save it as your own. Looks are small .json files you can export and share.
+Lens & Film Finish (compositor)
+Bloom, halation, soft-lens diffusion, colour fringe, lens distortion, vignette, sharpen, clarity, lens dirt, streaks, split-tone grade, lifted blacks and film grain.
+Live sliders and a Before/After toggle. Your own compositor nodes are never deleted.
+Skin
+Upgrades your existing skin materials instead of replacing them: subsurface glow, oil sheen, pores, freckles, wet skin and edge depth.
+Paintable sweat and flush areas.
+Remove puts the material back exactly as it was.
+Eyes
+Wet eyes, and a catchlight that shows only as a reflection in the eyes.
+Depth of field locked to the eye, following it through animation.
+Eyes that look at the camera or at a target you move.
+Eye Life: one click adds natural blinks and eye darts as keyframes.
+Lighting
+Ten styles that follow your subject: Studio, Classic, Soft Beauty, Dramatic Rim, Low Key, Neon, Sunlit, Rembrandt, One Sun, Product.
+Live sliders, real colour temperature in Kelvin, and lights you tweak by hand keep your changes.
+Gobos: light through blinds, a window, leaves or a lattice.
+Ink
+Ink 2.0: comic-style outer, inner and overlap lines with an optional white edge line, drawn from the render. Hair-safe, EEVEE and Cycles. Never inks physics or rig helper meshes.
+Hull outlines as a classic alternative.
+Camera
+Lens presets (portrait, hero low angle, phone selfie and more) and one-click framing, from full body to face close-up.
+Frame Whole Object and Focus on Subject for logos and products.
+Composition guides, handheld shake and camera moves.
+Match Photo: line the camera up with a reference photo by dragging pins.
+Environment
+Studio backdrop, gradient, solid or HDRI background, shadow-catching floor and haze, all sized to your subject.
+Environment Balance darkens, mutes or softens everything except your subjects.
+Rendering
+Final Render: shape and size presets, quality tiers, a pre-render check with one-click fixes, a quick test render, your signature on the image, and an automatic MP4 for animations.
+Exposure Check with a blown-out warning, and a Look-Dev Check (grey, white, black and chrome balls plus a colour chart, never rendered).
+Batch Render: every camera × look × lighting style × outfit, as stills or animations, into tidy folders.
+Requirements
+Blender 5.2 LTS or newer. Developed and tested on Blender 5.3 and 5.2 LTS (Windows).
+For Blender 4.2 to 5.1, use look_kit.py from the 1.x version in this repository.
+Install
+Download look_kit-2.6.0.zip from Releases. Don't unzip it.
+Drag the zip into Blender, or go to Edit > Preferences > Get Extensions, open the drop-down menu (top right), choose Install from Disk, pick the zip, and enable Look Kit.
+Upgrading from 1.x
+Edit > Preferences > Add-ons: find the old Look Kit, disable it and click Remove.
+Install 2.6.0 as above.
 
-1. Pose your characters and set the active camera.
-2. Press **N** in the 3D viewport and open the **Look Kit** tab.
-3. Select the character meshes (not the environment, and usually not eyes or eyelashes).
-4. Click **Add Outlines to Selected**, then **Build Light Rig for Selected** and **Dim World Lighting**.
-5. Choose Cycles or EEVEE and click **Apply Render Preset**, then **Set Up Compositor Grade**.
-6. Render with **F12**. For animation, render a PNG sequence and encode it afterwards.
+Files made with 1.x keep working. The old "Set Up Compositor Grade" is replaced by the Lens & Film Finish: delete the old grade nodes, or keep them and add the finish on top.
 
-Clicking a button again updates the previous result instead of stacking a new one.
+Quick start
+Pose your characters and set the active camera.
+Press N in the 3D viewport and open the Look Kit tab.
+Subjects: select a character's armature (or its meshes) and click +. For a logo, product or prop, select its objects and click +: it's added as an Object.
+Look: pick a look and click Apply Look.
+Skin: click Apply Skin. If your skin materials aren't named like skin, body or face, change "Apply To".
+Eyes: click Set Up Eyes.
+Lighting: pick a style, click Build Lights, then use the sliders.
+Camera: pick a lens and a framing.
+Environment: pick a background and click Apply Background.
+Final Render: fix anything the check lists, then click Render Final Image or Render Final Animation.
 
-## Tips
+Clicking a button again updates its result instead of stacking a new one, and every X button cleanly undoes its section.
 
-- Line thickness is in world units, so it looks thicker in close-ups. Try about `0.002` for close-ups and `0.004` for full-body shots.
-- If a model turns dark when outlines are added, use the Freestyle option instead and open an issue with the model type and Blender version.
-- Select only the meshes you want outlined. Selecting eyes or transparent meshes can give black or odd results.
+Tips
+Blinks need a shape key with "blink" or "eyes closed" in its name, for example Blink, EyeBlink_L or eyesClosed.
+Subsurface Depth is in metres. About 0.01 to 0.03 suits a human-sized character at real scale.
+Name lashes, brows and makeup cards with "lash", "brow" or "makeup" so the ink skips them. Hair meshes named like hair are skipped too.
+Outline thickness is in world units: try about 0.002 for close-ups and 0.004 for full-body shots.
+Match Photo: spread 5 to 8 pins over the body (head, both hands, both feet, hips). Pins bunched in one spot can fit the wrong camera.
+Known limitations
+Eye aim needs eye bones or separate eye objects. Without them, everything except aim still works.
+Skin needs a Principled BSDF connected straight to the material output. Materials built from node groups are skipped and listed.
+Ink 2.0 needs the Normal, Z and Cryptomatte Object passes. Look Kit turns them on, so leave them on.
+Depth of field focuses on one subject at a time.
+A collection instance can't be a subject yet. Select the real objects, or use Object > Apply > Make Instances Real.
+Credits
 
-## Known limitations
+Created by Voxelust, with code and technical help from Claude, an AI assistant made by Anthropic. The idea, art direction, testing in Blender and publishing are by the creator.
 
-- The compositor settings changed a lot in Blender 5.x. If a glow or color balance node cannot be configured, the add-on skips it and tells you which one.
-- Lights are placed once relative to the characters' starting position and do not follow them if they move a long way.
-- Freestyle lines only appear in final renders, not in the viewport.
+License
 
-## Credits
+GPL-3.0-or-later. See LICENSE.
 
-Created by **Voxelust**, with code and technical assistance from **[Claude](https://www.anthropic.com/claude)** (an AI assistant made by Anthropic). The idea, art direction, testing in Blender and publishing were done by the creator. See [CREDITS.md](CREDITS.md) for details.
+For developers
 
-## License
+Pull requests are welcome. The automated tests run headless with a bpy module matching the Blender version: Look Kit
 
-GPL-3.0-or-later. See `LICENSE`.
+A Blender add-on that speeds up the slow part of a render: making it look finished. It handles the lens and film finish, skin and eyes, lighting, ink outlines, the camera, the background and the final render, all driven by Looks you can tweak and save.
 
-## Contributing
+It works on characters and on objects (a logo, a product, a prop), for single images and for animations.
 
-Bug reports and pull requests are welcome. When reporting a problem, include your Blender version, the render engine, and the message shown at the bottom of Blender or in the system console.
+Add a screenshot or a before/after image here (use work you made yourself).
+
+Latest version: 2.6.0 · Blender 5.2 LTS and newer · Download · What's new
+
+Testers wanted
+
+Look Kit is made by one artist and is still young. I want to hear from everyone: beginners and pros, stylized and realistic, SFW and NSFW artists.
+
+Please try to break it. Use it on your own characters and scenes, try strange setups, and tell me:
+
+what broke, or gave an ugly result
+what confused you, or what you expected a button to do
+what took too long
+what you wanted that isn't there
+
+Open an issue with your Blender version, your render engine (EEVEE or Cycles), what you clicked, and the message at the bottom of Blender or in the system console (Window > Toggle System Console). A screenshot helps a lot.
+
+Features
+Subjects
+Mark each Character or Object once. Each gets its own skin, eyes, outline and lighting, and every tool works on the subject picked in the list. No selecting needed.
+Works with one character, several, or characters inside a full environment.
+Objects can be meshes, text and curves in separate pieces, even a logo a few centimetres across.
+With no subjects added, the tools use the selection.
+Looks
+Built-in looks: Neutral, Glossy Cinematic, Phone Snapshot, Low-Key Studio, Sunlit Haze, Gritty Detail, Inked 3D.
+Tweak any look and save it as your own. Looks are small .json files you can export and share.
+Lens & Film Finish (compositor)
+Bloom, halation, soft-lens diffusion, colour fringe, lens distortion, vignette, sharpen, clarity, lens dirt, streaks, split-tone grade, lifted blacks and film grain.
+Live sliders and a Before/After toggle. Your own compositor nodes are never deleted.
+Skin
+Upgrades your existing skin materials instead of replacing them: subsurface glow, oil sheen, pores, freckles, wet skin and edge depth.
+Paintable sweat and flush areas.
+Remove puts the material back exactly as it was.
+Eyes
+Wet eyes, and a catchlight that shows only as a reflection in the eyes.
+Depth of field locked to the eye, following it through animation.
+Eyes that look at the camera or at a target you move.
+Eye Life: one click adds natural blinks and eye darts as keyframes.
+Lighting
+Ten styles that follow your subject: Studio, Classic, Soft Beauty, Dramatic Rim, Low Key, Neon, Sunlit, Rembrandt, One Sun, Product.
+Live sliders, real colour temperature in Kelvin, and lights you tweak by hand keep your changes.
+Gobos: light through blinds, a window, leaves or a lattice.
+Ink
+Ink 2.0: comic-style outer, inner and overlap lines with an optional white edge line, drawn from the render. Hair-safe, EEVEE and Cycles. Never inks physics or rig helper meshes.
+Hull outlines as a classic alternative.
+Camera
+Lens presets (portrait, hero low angle, phone selfie and more) and one-click framing, from full body to face close-up.
+Frame Whole Object and Focus on Subject for logos and products.
+Composition guides, handheld shake and camera moves.
+Match Photo: line the camera up with a reference photo by dragging pins.
+Environment
+Studio backdrop, gradient, solid or HDRI background, shadow-catching floor and haze, all sized to your subject.
+Environment Balance darkens, mutes or softens everything except your subjects.
+Rendering
+Final Render: shape and size presets, quality tiers, a pre-render check with one-click fixes, a quick test render, your signature on the image, and an automatic MP4 for animations.
+Exposure Check with a blown-out warning, and a Look-Dev Check (grey, white, black and chrome balls plus a colour chart, never rendered).
+Batch Render: every camera × look × lighting style × outfit, as stills or animations, into tidy folders.
+Requirements
+Blender 5.2 LTS or newer. Developed and tested on Blender 5.3 and 5.2 LTS (Windows).
+For Blender 4.2 to 5.1, use look_kit.py from the 1.x version in this repository.
+Install
+Download look_kit-2.6.0.zip from Releases. Don't unzip it.
+Drag the zip into Blender, or go to Edit > Preferences > Get Extensions, open the drop-down menu (top right), choose Install from Disk, pick the zip, and enable Look Kit.
+Upgrading from 1.x
+Edit > Preferences > Add-ons: find the old Look Kit, disable it and click Remove.
+Install 2.6.0 as above.
+
+Files made with 1.x keep working. The old "Set Up Compositor Grade" is replaced by the Lens & Film Finish: delete the old grade nodes, or keep them and add the finish on top.
+
+Quick start
+Pose your characters and set the active camera.
+Press N in the 3D viewport and open the Look Kit tab.
+Subjects: select a character's armature (or its meshes) and click +. For a logo, product or prop, select its objects and click +: it's added as an Object.
+Look: pick a look and click Apply Look.
+Skin: click Apply Skin. If your skin materials aren't named like skin, body or face, change "Apply To".
+Eyes: click Set Up Eyes.
+Lighting: pick a style, click Build Lights, then use the sliders.
+Camera: pick a lens and a framing.
+Environment: pick a background and click Apply Background.
+Final Render: fix anything the check lists, then click Render Final Image or Render Final Animation.
+
+Clicking a button again updates its result instead of stacking a new one, and every X button cleanly undoes its section.
+
+Tips
+Blinks need a shape key with "blink" or "eyes closed" in its name, for example Blink, EyeBlink_L or eyesClosed.
+Subsurface Depth is in metres. About 0.01 to 0.03 suits a human-sized character at real scale.
+Name lashes, brows and makeup cards with "lash", "brow" or "makeup" so the ink skips them. Hair meshes named like hair are skipped too.
+Outline thickness is in world units: try about 0.002 for close-ups and 0.004 for full-body shots.
+Match Photo: spread 5 to 8 pins over the body (head, both hands, both feet, hips). Pins bunched in one spot can fit the wrong camera.
+Known limitations
+Eye aim needs eye bones or separate eye objects. Without them, everything except aim still works.
+Skin needs a Principled BSDF connected straight to the material output. Materials built from node groups are skipped and listed.
+Ink 2.0 needs the Normal, Z and Cryptomatte Object passes. Look Kit turns them on, so leave them on.
+Depth of field focuses on one subject at a time.
+A collection instance can't be a subject yet. Select the real objects, or use Object > Apply > Make Instances Real.
+Credits
+
+Created by Voxelust, with code and technical help from Claude, an AI assistant made by Anthropic. The idea, art direction, testing in Blender and publishing are by the creator.
+
+License
+
+GPL-3.0-or-later. See LICENSE.
+
+For developers
+
+Pull requests are welcome. The automated tests run headless with a bpy module matching the Blender version:Look Kit
+
+A Blender add-on that speeds up the slow part of a render: making it look finished. It handles the lens and film finish, skin and eyes, lighting, ink outlines, the camera, the background and the final render, all driven by Looks you can tweak and save.
+
+It works on characters and on objects (a logo, a product, a prop), for single images and for animations.
+
+Add a screenshot or a before/after image here (use work you made yourself).
+
+Latest version: 2.6.0 · Blender 5.2 LTS and newer · Download · What's new
+
+Testers wanted
+
+Look Kit is made by one artist and is still young. I want to hear from everyone: beginners and pros, stylized and realistic, SFW and NSFW artists.
+
+Please try to break it. Use it on your own characters and scenes, try strange setups, and tell me:
+
+what broke, or gave an ugly result
+what confused you, or what you expected a button to do
+what took too long
+what you wanted that isn't there
+
+Open an issue with your Blender version, your render engine (EEVEE or Cycles), what you clicked, and the message at the bottom of Blender or in the system console (Window > Toggle System Console). A screenshot helps a lot.
+
+Features
+Subjects
+Mark each Character or Object once. Each gets its own skin, eyes, outline and lighting, and every tool works on the subject picked in the list. No selecting needed.
+Works with one character, several, or characters inside a full environment.
+Objects can be meshes, text and curves in separate pieces, even a logo a few centimetres across.
+With no subjects added, the tools use the selection.
+Looks
+Built-in looks: Neutral, Glossy Cinematic, Phone Snapshot, Low-Key Studio, Sunlit Haze, Gritty Detail, Inked 3D.
+Tweak any look and save it as your own. Looks are small .json files you can export and share.
+Lens & Film Finish (compositor)
+Bloom, halation, soft-lens diffusion, colour fringe, lens distortion, vignette, sharpen, clarity, lens dirt, streaks, split-tone grade, lifted blacks and film grain.
+Live sliders and a Before/After toggle. Your own compositor nodes are never deleted.
+Skin
+Upgrades your existing skin materials instead of replacing them: subsurface glow, oil sheen, pores, freckles, wet skin and edge depth.
+Paintable sweat and flush areas.
+Remove puts the material back exactly as it was.
+Eyes
+Wet eyes, and a catchlight that shows only as a reflection in the eyes.
+Depth of field locked to the eye, following it through animation.
+Eyes that look at the camera or at a target you move.
+Eye Life: one click adds natural blinks and eye darts as keyframes.
+Lighting
+Ten styles that follow your subject: Studio, Classic, Soft Beauty, Dramatic Rim, Low Key, Neon, Sunlit, Rembrandt, One Sun, Product.
+Live sliders, real colour temperature in Kelvin, and lights you tweak by hand keep your changes.
+Gobos: light through blinds, a window, leaves or a lattice.
+Ink
+Ink 2.0: comic-style outer, inner and overlap lines with an optional white edge line, drawn from the render. Hair-safe, EEVEE and Cycles. Never inks physics or rig helper meshes.
+Hull outlines as a classic alternative.
+Camera
+Lens presets (portrait, hero low angle, phone selfie and more) and one-click framing, from full body to face close-up.
+Frame Whole Object and Focus on Subject for logos and products.
+Composition guides, handheld shake and camera moves.
+Match Photo: line the camera up with a reference photo by dragging pins.
+Environment
+Studio backdrop, gradient, solid or HDRI background, shadow-catching floor and haze, all sized to your subject.
+Environment Balance darkens, mutes or softens everything except your subjects.
+Rendering
+Final Render: shape and size presets, quality tiers, a pre-render check with one-click fixes, a quick test render, your signature on the image, and an automatic MP4 for animations.
+Exposure Check with a blown-out warning, and a Look-Dev Check (grey, white, black and chrome balls plus a colour chart, never rendered).
+Batch Render: every camera × look × lighting style × outfit, as stills or animations, into tidy folders.
+Requirements
+Blender 5.2 LTS or newer. Developed and tested on Blender 5.3 and 5.2 LTS (Windows).
+For Blender 4.2 to 5.1, use look_kit.py from the 1.x version in this repository.
+Install
+Download look_kit-2.6.0.zip from Releases. Don't unzip it.
+Drag the zip into Blender, or go to Edit > Preferences > Get Extensions, open the drop-down menu (top right), choose Install from Disk, pick the zip, and enable Look Kit.
+Upgrading from 1.x
+Edit > Preferences > Add-ons: find the old Look Kit, disable it and click Remove.
+Install 2.6.0 as above.
+
+Files made with 1.x keep working. The old "Set Up Compositor Grade" is replaced by the Lens & Film Finish: delete the old grade nodes, or keep them and add the finish on top.
+
+Quick start
+Pose your characters and set the active camera.
+Press N in the 3D viewport and open the Look Kit tab.
+Subjects: select a character's armature (or its meshes) and click +. For a logo, product or prop, select its objects and click +: it's added as an Object.
+Look: pick a look and click Apply Look.
+Skin: click Apply Skin. If your skin materials aren't named like skin, body or face, change "Apply To".
+Eyes: click Set Up Eyes.
+Lighting: pick a style, click Build Lights, then use the sliders.
+Camera: pick a lens and a framing.
+Environment: pick a background and click Apply Background.
+Final Render: fix anything the check lists, then click Render Final Image or Render Final Animation.
+
+Clicking a button again updates its result instead of stacking a new one, and every X button cleanly undoes its section.
+
+Tips
+Blinks need a shape key with "blink" or "eyes closed" in its name, for example Blink, EyeBlink_L or eyesClosed.
+Subsurface Depth is in metres. About 0.01 to 0.03 suits a human-sized character at real scale.
+Name lashes, brows and makeup cards with "lash", "brow" or "makeup" so the ink skips them. Hair meshes named like hair are skipped too.
+Outline thickness is in world units: try about 0.002 for close-ups and 0.004 for full-body shots.
+Match Photo: spread 5 to 8 pins over the body (head, both hands, both feet, hips). Pins bunched in one spot can fit the wrong camera.
+Known limitations
+Eye aim needs eye bones or separate eye objects. Without them, everything except aim still works.
+Skin needs a Principled BSDF connected straight to the material output. Materials built from node groups are skipped and listed.
+Ink 2.0 needs the Normal, Z and Cryptomatte Object passes. Look Kit turns them on, so leave them on.
+Depth of field focuses on one subject at a time.
+A collection instance can't be a subject yet. Select the real objects, or use Object > Apply > Make Instances Real.
+Credits
+
+Created by Voxelust, with code and technical help from Claude, an AI assistant made by Anthropic. The idea, art direction, testing in Blender and publishing are by the creator.
+
+License
+
+GPL-3.0-or-later. See LICENSE.
+
+For developers
+
+Pull requests are welcome. The automated tests run headless with a bpy module matching the Blender version:
